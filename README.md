@@ -10,19 +10,4 @@ A modern, production-ready Next.js application for Kenya's premier travel and ca
 - Real-time vehicle availability
 - Easy booking system
 
-## Getting Started
 
-```bash
-npm install
-npm run dev
-```
-
-Visit `http://localhost:3000` to see the application.
-
-## Technology Stack
-- Next.js 14+
-- TypeScript
-- React Hooks
-- CSS with responsive design
-- GSAP animations
-- Intersection Observer API
