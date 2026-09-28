@@ -1,0 +1,277 @@
+:root {
+  --bg: #0f1115;
+  --surface: #181c23;
+  --text: #f5f1e8;
+  --muted: #c8c0af;
+  --gold: #d3a84a;
+  --gold-dark: #9f7a29;
+  --border: #2f343f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section-alt {
+  background: #12151b;
+}
+
+.section-title {
+  margin: 0 0 20px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 1.1rem;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 30;
+  transition: 0.25s ease;
+}
+
+.navbar.scrolled {
+  backdrop-filter: blur(12px);
+  background: rgba(15, 17, 21, 0.8);
+  border-bottom: 1px solid rgba(211, 168, 74, 0.2);
+}
+
+.navbar-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand,
+.nav-links button,
+.hamburger {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.brand {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-links button {
+  text-transform: capitalize;
+  color: var(--muted);
+}
+
+.nav-links .active {
+  color: var(--gold);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding-top: 72px;
+}
+
+.hero-image,
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-image {
+  object-fit: cover;
+}
+
+.overlay {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4), rgba(15, 17, 21, 0.95));
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  max-width: 760px;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  margin: 0 0 16px;
+}
+
+.hero-subtitle {
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.btn-primary {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  color: #1b160b;
+  background: var(--gold);
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.car-image-wrap,
+.destination-image-wrap {
+  position: relative;
+  height: 180px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.car-image {
+  object-fit: cover;
+}
+
+.step-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gold-dark);
+  margin-bottom: 8px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 10px;
+  max-width: 620px;
+}
+
+input,
+textarea {
+  width: 100%;
+  background: #0e1116;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 10px 12px;
+}
+
+.form-status {
+  color: var(--gold);
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 22px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    right: 4%;
+    left: 4%;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: rgba(18, 21, 27, 0.98);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
